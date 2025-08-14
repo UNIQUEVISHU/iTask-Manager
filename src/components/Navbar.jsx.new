@@ -1,0 +1,60 @@
+import React, { useState } from 'react'
+import { FaHome, FaTasks, FaCheckCircle, FaBars, FaTimes } from 'react-icons/fa'
+import { BsListTask } from 'react-icons/bs'
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false)
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen)
+  }
+
+  return (
+    <nav className='relative'>
+      <div className='flex justify-between items-center bg-gradient-to-r from-violet-600 to-blue-600 text-white py-4 px-6 shadow-lg'>
+        <div className="logo font-bold text-2xl flex items-center gap-2">
+          <BsListTask className="text-3xl" />
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-200">iTask</span>
+        </div>
+        
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex gap-8 items-center">
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaHome className="text-lg" /> Home
+          </li>
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaTasks className="text-lg" /> Your Tasks
+          </li>
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaCheckCircle className="text-lg" /> Completed
+          </li>
+        </ul>
+
+        {/* Hamburger Button */}
+        <button 
+          onClick={toggleMenu}
+          className="md:hidden text-2xl hover:text-blue-200 transition-all duration-200"
+        >
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`absolute top-full left-0 right-0 bg-gradient-to-b from-violet-600 to-blue-600 shadow-lg transition-all duration-300 ${isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
+        <ul className="py-4 px-6 space-y-4">
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaHome className="text-lg" /> Home
+          </li>
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaTasks className="text-lg" /> Your Tasks
+          </li>
+          <li className='cursor-pointer hover:text-blue-200 transition-all duration-200 font-medium flex items-center gap-2'>
+            <FaCheckCircle className="text-lg" /> Completed
+          </li>
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
+export default Navbar
